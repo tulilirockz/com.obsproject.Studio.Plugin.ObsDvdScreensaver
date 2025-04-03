@@ -1,0 +1,31 @@
+id: com.obsproject.Studio.Plugin.ObsDvdScreensaver
+branch: stable
+runtime: com.obsproject.Studio
+runtime-version: stable
+sdk: org.kde.Sdk//6.6
+build-extension: true
+separate-locales: false
+build-options:
+  prefix: /app/plugins/ObsDvdScreensaver
+  strip: true
+
+modules:
+  - name: screensaver-plugin
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DENABLE_FRONTEND_API=on
+      - -DENABLE_QT=on
+      - --compile-no-warning-as-error
+    sources:
+      - type: archive
+        url: https://github.com/wimpysworld/obs-dvd-screensaver/releases/download/0.0.2/obs-dvd-screensaver-0.0.2-source.tar.xz
+        sha256: 20c73f9991f5d1badc7cd008386081f3f171d53b0b1c1a962811178d8a391b7a
+  - name: metadata
+    buildsystem: simple
+    build-commands:
+      - install -Dm644 ${FLATPAK_ID}.metainfo.xml -t ${FLATPAK_DEST}/share/metainfo
+    sources:
+      - type: file
+        path: com.obsproject.Studio.Plugin.ObsDvdScreensaver.metainfo.xml
